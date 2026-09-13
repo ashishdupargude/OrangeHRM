@@ -7,7 +7,8 @@ export class RecruitmentPage {
     readonly jobTitleDropdown: Locator
     readonly vacancyDropDown: Locator
     readonly hiringManagerDropDown: Locator
-    readonly stateDropdown: Locator
+    readonly methodOfApplication: Locator
+    readonly statusDropdown: Locator
     // readonly condidateName: Locator
     // readonly keywords: Locator
     // readonly dateOfApplicationFrom: Locator
@@ -21,8 +22,9 @@ export class RecruitmentPage {
         //  this.jobTitelDropdown = page.locator('.oxd-input-group').filter({ hasText: 'Job Title' }).locator('.oxd-select-text')
         this.vacancyDropDown = page.locator('.oxd-input-group').filter({ hasText: 'Vacancy' }).locator('.oxd-select-text')
         this.hiringManagerDropDown = page.locator('.oxd-input-group').filter({ hasText: 'Hiring Manager' }).locator('.oxd-select-text-input')
-        this.stateDropdown = page.locator('.oxd-input-group').filter({ hasText: 'Method of Application' })
+        this.methodOfApplication = page.locator('.oxd-input-group').filter({ hasText: 'Method of Application' })
             .locator('.oxd-select-text')
+        this.statusDropdown = page.locator('.oxd-input-group').filter({ hasText: 'Status' }).locator('.oxd-select-text')
 
 
     }
@@ -61,9 +63,13 @@ export class RecruitmentPage {
         await this.page.getByRole('option', { name: HiringManager }).click()
 
     }
-    async selectStatus(method: string) {
-        await this.stateDropdown.click()
+    async selectMethodOfApplication(method: string) {
+        await this.methodOfApplication.click()
         await this.page.getByRole('listbox').getByText(method, { exact: true }).click()
+    }
+    async selectStatus(method: string){
+        await this.statusDropdown.click()
+        await this.page.getByRole('listbox').getByText(method,{exact: true}).click()
     }
 
 }
