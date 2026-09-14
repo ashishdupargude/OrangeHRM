@@ -9,7 +9,7 @@ export class RecruitmentPage {
     readonly hiringManagerDropDown: Locator
     readonly methodOfApplication: Locator
     readonly statusDropdown: Locator
-    // readonly condidateName: Locator
+    readonly condidateName: Locator
     // readonly keywords: Locator
     // readonly dateOfApplicationFrom: Locator
     // readonly dateOfApplicationTo: Locator
@@ -25,6 +25,10 @@ export class RecruitmentPage {
         this.methodOfApplication = page.locator('.oxd-input-group').filter({ hasText: 'Method of Application' })
             .locator('.oxd-select-text')
         this.statusDropdown = page.locator('.oxd-input-group').filter({ hasText: 'Status' }).locator('.oxd-select-text')
+        this.condidateName = page.getByRole('textbox',{name:'Type for hints...'})
+
+        
+
 
 
     }
@@ -67,9 +71,15 @@ export class RecruitmentPage {
         await this.methodOfApplication.click()
         await this.page.getByRole('listbox').getByText(method, { exact: true }).click()
     }
-    async selectStatus(method: string){
+    async selectStatus(method: string) {
         await this.statusDropdown.click()
-        await this.page.getByRole('listbox').getByText(method,{exact: true}).click()
+        await this.page.getByRole('listbox').getByText(method, { exact: true }).click()
     }
 
+    async SelectCandidateName(candidateName: string){
+        await this.condidateName.click()
+       // await this. page.getByRole('textbox',{name:'Type for hints...'})
+           await this.condidateName.fill(candidateName)
+        
+    }
 }

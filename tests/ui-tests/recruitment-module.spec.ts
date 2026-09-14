@@ -17,4 +17,5 @@ test('[Recruitment] Verify candidate search filters',{
   await recruitmentPage.selectHiringManager('Rahul Patil')
   await recruitmentPage.selectMethodOfApplication('Manual')
   await recruitmentPage.selectStatus('Application Initiated')
+  await recruitmentPage.SelectCandidateName('AD')
 })
