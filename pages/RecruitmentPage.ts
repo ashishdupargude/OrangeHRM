@@ -4,17 +4,24 @@ export class RecruitmentPage {
 
     readonly page: Page
     readonly recruitmentButton: Locator
-    readonly jobTitleDropdown: Locator
+    //readonly jobTitleDropdown: Locator
     readonly vacancyDropDown: Locator
     readonly hiringManagerDropDown: Locator
     readonly methodOfApplication: Locator
     readonly statusDropdown: Locator
     readonly condidateName: Locator
-    // readonly keywords: Locator
-    // readonly dateOfApplicationFrom: Locator
-    // readonly dateOfApplicationTo: Locator
-    // readonly methodOfApplication: Locator
-    // readonly searchButton: Locator
+
+    readonly addButton: Locator
+    // Below are the AddCandidate Page locator
+    readonly firstName: Locator
+    readonly middleNmae: Locator
+    readonly lastName: Locator
+    readonly candidateVacancyDropDown: Locator
+    readonly email: Locator
+    readonly contactNumber: Locator
+
+
+
 
     constructor(page: Page) {
         this.page = page
@@ -25,9 +32,16 @@ export class RecruitmentPage {
         this.methodOfApplication = page.locator('.oxd-input-group').filter({ hasText: 'Method of Application' })
             .locator('.oxd-select-text')
         this.statusDropdown = page.locator('.oxd-input-group').filter({ hasText: 'Status' }).locator('.oxd-select-text')
-        this.condidateName = page.getByRole('textbox',{name:'Type for hints...'})
+        this.condidateName = page.getByRole('textbox', { name: 'Type for hints...' })
 
-        
+        //Added new Cadidate
+        this.addButton = page.getByRole('button', { name: 'Add' })
+        this.firstName = page.getByRole('textbox', { name:'First Name'})
+        this.middleNmae = page.getByRole('textbox', { name:'Middle Name'})
+        this.lastName = page.getByRole('textbox',{name:'Last Name'})
+
+
+
 
 
 
@@ -76,10 +90,24 @@ export class RecruitmentPage {
         await this.page.getByRole('listbox').getByText(method, { exact: true }).click()
     }
 
-    async SelectCandidateName(candidateName: string){
+    async SelectCandidateName(candidateName: string) {
         await this.condidateName.click()
-       // await this. page.getByRole('textbox',{name:'Type for hints...'})
-           await this.condidateName.fill(candidateName)
-        
+        // await this. page.getByRole('textbox',{name:'Type for hints...'})
+        await this.condidateName.fill(candidateName)
+
+    }
+    async ClickOnAddButton() {
+        await this.addButton.click()
+    }
+    async enterFirstName(FirstName: string){
+        await this.firstName.fill(FirstName)
+
+    }
+    async enterMiddleName(MiddleName: string){
+        await this.middleNmae.fill(MiddleName)
+    }
+    async enterLastName(LastName: string){
+        await this.lastName.fill(LastName)
+    
     }
 }

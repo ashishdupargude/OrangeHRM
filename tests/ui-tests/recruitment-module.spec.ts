@@ -17,5 +17,36 @@ test('[Recruitment] Verify candidate search filters',{
   await recruitmentPage.selectHiringManager('Rahul Patil')
   await recruitmentPage.selectMethodOfApplication('Manual')
   await recruitmentPage.selectStatus('Application Initiated')
-  await recruitmentPage.SelectCandidateName('AD')
+  //await recruitmentPage.SelectCandidateName('AD')
+
+
+  //
+  // await recruitmentPage.ClickOnAddButton()
+
+  // await expect(page.getByText('Add Candidate', { exact: true })).toBeVisible()
+  // await recruitmentPage.enterFirstName('Peter')
+  // await recruitmentPage.enterMiddleName('M')
+  // await recruitmentPage.enterLastName('Parker')
+
+
+})
+
+test('[Recruitment] Verify new candidate can be added', {
+    tag: ['@UI', '@UAT'],
+    annotation: {
+        type: 'TestCaseLink',
+        description: 'https://github.com/ashishdupargude/OrangeHRM.git'
+    }
+}, async ({ page, gotoUrl }) => {
+
+    const recruitmentPage = new RecruitmentPage(page)
+
+    await recruitmentPage.openRecruitment()
+    await recruitmentPage.ClickOnAddButton()
+
+    await expect(page.getByText('Add Candidate', { exact: true })).toBeVisible()
+
+    await recruitmentPage.enterFirstName('Peter')
+    await recruitmentPage.enterMiddleName('M')
+    await recruitmentPage.enterLastName('Parker')
 })
