@@ -49,4 +49,7 @@ test('[Recruitment] Verify new candidate can be added', {
     await recruitmentPage.enterFirstName('Peter')
     await recruitmentPage.enterMiddleName('M')
     await recruitmentPage.enterLastName('Parker')
+    await recruitmentPage.selectCandidateVacancy('Junior Account Assistant')
+    await recruitmentPage.enterEmail('peter.parker@gmail.com')
+    await recruitmentPage.enterContactNumber('1234567890')
 })

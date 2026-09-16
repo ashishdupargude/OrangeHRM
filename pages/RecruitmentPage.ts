@@ -17,7 +17,7 @@ export class RecruitmentPage {
     readonly middleNmae: Locator
     readonly lastName: Locator
     readonly candidateVacancyDropDown: Locator
-    readonly email: Locator
+    readonly Email: Locator
     readonly contactNumber: Locator
 
 
@@ -39,6 +39,13 @@ export class RecruitmentPage {
         this.firstName = page.getByRole('textbox', { name:'First Name'})
         this.middleNmae = page.getByRole('textbox', { name:'Middle Name'})
         this.lastName = page.getByRole('textbox',{name:'Last Name'})
+        this.candidateVacancyDropDown = page.locator('.oxd-input-group').filter({hasText:'Vacancy'}).locator('.oxd-select-text')
+      //  this.email = page.getByRole('textbox',{name:'Type here'})
+     // this.email = page.getByPlaceholder('Type here')
+     this.Email = page.getByPlaceholder('Type here').first();
+     this.contactNumber = page.getByPlaceholder('Type here').nth(1)
+
+
 
 
 
@@ -109,5 +116,16 @@ export class RecruitmentPage {
     async enterLastName(LastName: string){
         await this.lastName.fill(LastName)
     
+    }
+    async selectCandidateVacancy(vacancy: string){
+        await this.candidateVacancyDropDown.click()
+        await this.page.getByRole('option',{name:vacancy}).click()
+
+    }
+    async enterEmail(email:string){
+        await this.Email.fill(email)
+    }
+    async enterContactNumber(number:string){
+        await this.contactNumber.fill(number)
     }
 }
