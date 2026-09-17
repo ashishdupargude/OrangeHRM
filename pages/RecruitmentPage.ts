@@ -19,7 +19,9 @@ export class RecruitmentPage {
     readonly candidateVacancyDropDown: Locator
     readonly Email: Locator
     readonly contactNumber: Locator
-
+    readonly resume: Locator
+    readonly keywords: Locator
+    readonly deteOfApplication: Locator
 
 
 
@@ -36,14 +38,21 @@ export class RecruitmentPage {
 
         //Added new Cadidate
         this.addButton = page.getByRole('button', { name: 'Add' })
-        this.firstName = page.getByRole('textbox', { name:'First Name'})
-        this.middleNmae = page.getByRole('textbox', { name:'Middle Name'})
-        this.lastName = page.getByRole('textbox',{name:'Last Name'})
-        this.candidateVacancyDropDown = page.locator('.oxd-input-group').filter({hasText:'Vacancy'}).locator('.oxd-select-text')
-      //  this.email = page.getByRole('textbox',{name:'Type here'})
-     // this.email = page.getByPlaceholder('Type here')
-     this.Email = page.getByPlaceholder('Type here').first();
-     this.contactNumber = page.getByPlaceholder('Type here').nth(1)
+        this.firstName = page.getByRole('textbox', { name: 'First Name' })
+        this.middleNmae = page.getByRole('textbox', { name: 'Middle Name' })
+        this.lastName = page.getByRole('textbox', { name: 'Last Name' })
+        this.candidateVacancyDropDown = page.locator('.oxd-input-group').filter({ hasText: 'Vacancy' }).locator('.oxd-select-text')
+        //  this.email = page.getByRole('textbox',{name:'Type here'})
+        // this.email = page.getByPlaceholder('Type here')
+        this.Email = page.getByPlaceholder('Type here').first();
+        this.contactNumber = page.getByPlaceholder('Type here').nth(1)
+        this.resume = page.locator('input[type="file"]')
+        this.keywords = page.getByPlaceholder('Enter comma seperated words...')
+        this.deteOfApplication = page.getByRole('textbox',{name:'yyyy-dd-mm'}
+
+        )
+
+
 
 
 
@@ -106,26 +115,37 @@ export class RecruitmentPage {
     async ClickOnAddButton() {
         await this.addButton.click()
     }
-    async enterFirstName(FirstName: string){
+    async enterFirstName(FirstName: string) {
         await this.firstName.fill(FirstName)
 
     }
-    async enterMiddleName(MiddleName: string){
+    async enterMiddleName(MiddleName: string) {
         await this.middleNmae.fill(MiddleName)
     }
-    async enterLastName(LastName: string){
+    async enterLastName(LastName: string) {
         await this.lastName.fill(LastName)
-    
-    }
-    async selectCandidateVacancy(vacancy: string){
-        await this.candidateVacancyDropDown.click()
-        await this.page.getByRole('option',{name:vacancy}).click()
 
     }
-    async enterEmail(email:string){
+    async selectCandidateVacancy(vacancy: string) {
+        await this.candidateVacancyDropDown.click()
+        await this.page.getByRole('option', { name: vacancy }).click()
+
+    }
+    async enterEmail(email: string) {
         await this.Email.fill(email)
     }
-    async enterContactNumber(number:string){
+    async enterContactNumber(number: string) {
         await this.contactNumber.fill(number)
+    }
+    async enterKeywords(Keywords: string) {
+        await this.keywords.fill(Keywords)
+
+    }
+    async selectFile(filePath: string){
+        await this.resume.setInputFiles(filePath)
+    }
+    async enterDateApplication(date: string){
+        await this.deteOfApplication.fill(date)
+
     }
 }

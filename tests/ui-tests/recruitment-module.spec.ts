@@ -52,4 +52,7 @@ test('[Recruitment] Verify new candidate can be added', {
     await recruitmentPage.selectCandidateVacancy('Junior Account Assistant')
     await recruitmentPage.enterEmail('peter.parker@gmail.com')
     await recruitmentPage.enterContactNumber('1234567890')
+    await recruitmentPage.enterKeywords('PP30')
+    await recruitmentPage.selectFile('data/ui-data/1786510865659.pdf')
+    await recruitmentPage.enterDateApplication('2026-17-09')
 })
