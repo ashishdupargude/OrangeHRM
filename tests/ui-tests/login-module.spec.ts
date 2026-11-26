@@ -64,29 +64,63 @@ test.describe('Invalid Login Test', {
 
 })
 
-test('[Login] Verify that the use can login with valid username and password', {
+// test('[Login] Verify that the use can login with valid username and password', {
+//     tag: ['@VISUAL', '@UAT'],
+//     annotation: {
+//         type: 'Test Case Link',
+//         description: 'Tes Case Link'
+
+
+//     }
+
+// }, async ({ gotoUrl, loginPage, commonUtils, leftNavigationPage }) => {
+
+//     const username = commonUtils.decryptData(process.env.USER_NAME!)
+//     const coreectpassword = commonUtils.decryptData(process.env.PASSWORD!)
+//     await loginPage.loginOrangeHRM(username, coreectpassword)
+//     await expect(leftNavigationPage.orangeHRMLogo).toHaveScreenshot('OrangeHrmBrandLogo.png', {
+//         maxDiffPixelRatio: 0.03
+//     })
+
+
+//     await expect(leftNavigationPage.leftNavigationPanel).toHaveScreenshot('LeftNavPanel.png', {
+//         maxDiffPixelRatio: 0.03
+//     })
+
+
+
+// }) 
+
+
+
+
+test('[Login] Verify that the user can login with valid username and password', {
     tag: ['@VISUAL', '@UAT'],
     annotation: {
         type: 'Test Case Link',
-        description: 'Tes Case Link'
-
-
+        description: 'Test Case Link'
     }
 
 }, async ({ gotoUrl, loginPage, commonUtils, leftNavigationPage }) => {
 
-    const username = commonUtils.decryptData(process.env.USER_NAME!)
-    const coreectpassword = commonUtils.decryptData(process.env.PASSWORD!)
-    await loginPage.loginOrangeHRM(username, coreectpassword)
-    await expect(leftNavigationPage.orangeHRMLogo).toHaveScreenshot('OrangeHrmBrandLogo.png', {
-        maxDiffPixelRatio: 0.03
-    })
+    const username = commonUtils.decryptData(process.env.USER_NAME!);
+    const correctPassword = commonUtils.decryptData(process.env.PASSWORD!);
 
+    await loginPage.loginOrangeHRM(username, correctPassword);
 
-    await expect(leftNavigationPage.leftNavigationPanel).toHaveScreenshot('LeftNavPanel.png', {
-        maxDiffPixelRatio: 0.03
-    })
+    await expect(leftNavigationPage.orangeHRMLogo).toHaveScreenshot(
+        'OrangeHrmBrandLogo.png',
+        { maxDiffPixelRatio: 0.03 }
+    );
 
+    await expect(leftNavigationPage.leftNavigationPanel).toHaveScreenshot(
+        'LeftNavPanel.png',
+        {
+            maxDiffPixelRatio: 0.03,
+            animations: 'disabled',
+            scale: 'css'
+        }
+    );
 
+});
 
-}) 
